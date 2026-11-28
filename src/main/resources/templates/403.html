@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('403 | Доступ запрещён')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main class="page">
+    <section class="block error-block">
+        <div class="code">403</div>
+        <h1 class="section-title access-title">Доступ запрещён</h1>
+        <p>У вашей учётной записи недостаточно прав для выполнения этой операции.</p>
+        <a class="btn" th:href="@{/}">Вернуться на главную</a>
+    </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

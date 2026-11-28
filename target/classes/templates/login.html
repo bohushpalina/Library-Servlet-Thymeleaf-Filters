@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Вход | Библиотека')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main class="auth-page">
+    <section class="block auth-card">
+        <a class="brand auth-brand" th:href="@{/}">Библиотека</a>
+        <h1 class="section-title">Вход в систему</h1>
+        <p class="auth-description">Введите логин и пароль своей учётной записи.</p>
+        <div th:replace="~{fragments :: flash}"></div>
+        <form class="auth-form" th:action="@{/login}" method="post">
+            <div class="field">
+                <label class="label" for="username">Логин</label>
+                <input id="username" name="username" type="text" minlength="3" maxlength="50" autocomplete="username" required>
+            </div>
+            <div class="field">
+                <label class="label" for="password">Пароль</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <button class="btn" type="submit">Войти</button>
+        </form>
+        <p class="auth-switch">Ещё нет учётной записи? <a th:href="@{/register}">Зарегистрироваться</a></p>
+    </section>
+</main>
+</body>
+</html>

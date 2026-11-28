@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Главная | Библиотека')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main class="page">
+    <div th:replace="~{fragments :: flash}"></div>
+
+    <section class="block hero">
+        <h1 class="display">Библиотека</h1>
+        <p>Информационная система учёта книжного фонда, выдачи и возврата экземпляров.</p>
+    </section>
+
+    <section class="block user-panel">
+        <div>
+            <span class="label">Текущий пользователь</span>
+            <h2 th:if="${currentUser != null}" th:text="${currentUser.username}">Логин</h2>
+            <h2 th:if="${currentUser == null}">Гость</h2>
+            <p th:if="${currentUser != null}">
+                Роль: <b th:text="${currentUser.role}">USER</b>
+                <span class="user-date"> · Дата регистрации: <span th:text="${#temporals.format(currentUser.registeredAt, 'dd.MM.yyyy HH:mm')}">01.01.2026</span></span>
+            </p>
+            <p th:if="${currentUser == null}">Вы просматриваете каталог без входа в систему. Для дополнительных операций войдите или зарегистрируйтесь.</p>
+        </div>
+        <a class="btn" th:if="${currentUser == null}" th:href="@{/login}">Войти в систему</a>
+    </section>
+
+    <h2 class="section-title">О системе</h2>
+    <section class="cards">
+        <article class="card">
+            <span class="tag">Назначение</span>
+            <h3>Учёт книг</h3>
+            <span class="meta">Каталог книг и авторов, учёт физических экземпляров, выдача книг читателям и контроль должников.</span>
+        </article>
+        <article class="card">
+            <span class="tag">Данные</span>
+            <h3>База данных</h3>
+            <span class="meta">Авторы, книги, экземпляры, читатели, библиотекари, выдачи и учётные записи хранятся в MySQL и доступны через DAO.</span>
+        </article>
+        <article class="card">
+            <span class="tag">Безопасность</span>
+            <h3>Роли и сессии</h3>
+            <span class="meta">Цепочка фильтров проверяет запросы, пользовательскую сессию и права доступа до передачи запроса диспетчеру.</span>
+        </article>
+    </section>
+
+    <section class="stat-row">
+        <div class="stat">
+            <span class="num" th:text="${visitCount}">1</span>
+            <span class="label">посещений</span>
+        </div>
+        <div class="block kv-list">
+            <div class="kv">
+                <span class="label">Предыдущий визит</span>
+                <b th:if="${previousVisit != null}" th:text="${previousVisit}">-</b>
+                <b th:if="${previousVisit == null}">Это ваш первый визит</b>
+            </div>
+            <div class="kv"><span class="label">Сеанс начат</span><b th:text="${sessionStart}">-</b></div>
+            <div class="kv"><span class="label">Запросов в сеансе</span><b th:text="${requests}">1</b></div>
+        </div>
+    </section>
+
+    <h2 class="section-title">Операции</h2>
+    <section class="cols">
+        <a class="col-card" th:href="@{/books}">
+            <span class="num">01</span><h3>Книги автора</h3><p>Список книг выбранного автора</p>
+        </a>
+        <a class="col-card" th:href="@{/copies}">
+            <span class="num">02</span><h3>Свободные экземпляры</h3><p>Не выданные и не списанные экземпляры книги</p>
+        </a>
+        <a class="col-card" th:if="${canIssue}" th:href="@{/issue}">
+            <span class="num">03</span><h3>Выдача книги</h3><p>Оформление выдачи экземпляра читателю</p>
+        </a>
+        <a class="col-card" th:if="${isAdmin}" th:href="@{/writeoff}">
+            <span class="num">04</span><h3>Списание</h3><p>Пометить экземпляр списанным</p>
+        </a>
+        <a class="col-card" th:if="${isAdmin}" th:href="@{/debtors}">
+            <span class="num">05</span><h3>Должники</h3><p>Читатели, не вернувшие книгу больше месяца</p>
+        </a>
+    </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

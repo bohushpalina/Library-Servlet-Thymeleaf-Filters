@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Регистрация | Библиотека')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main class="auth-page">
+    <section class="block auth-card">
+        <a class="brand auth-brand" th:href="@{/}">Библиотека</a>
+        <h1 class="section-title">Регистрация</h1>
+        <p class="auth-description">Создайте учётную запись и выберите роль.</p>
+        <div th:replace="~{fragments :: flash}"></div>
+        <form class="auth-form" th:action="@{/register}" method="post">
+            <div class="field">
+                <label class="label" for="username">Логин</label>
+                <input id="username" name="username" type="text" minlength="3" maxlength="50" autocomplete="username" required>
+            </div>
+            <div class="field">
+                <label class="label" for="role">Роль</label>
+                <select id="role" name="role" required>
+                    <option value="" disabled selected>Выберите роль</option>
+                    <option value="USER">USER — просмотр и выдача книг</option>
+                    <option value="ADMIN">ADMIN — все операции</option>
+                </select>
+            </div>
+            <div class="field">
+                <label class="label" for="password">Пароль</label>
+                <input id="password" name="password" type="password" minlength="8" maxlength="100" autocomplete="new-password" required>
+            </div>
+            <div class="field">
+                <label class="label" for="confirmPassword">Повторите пароль</label>
+                <input id="confirmPassword" name="confirmPassword" type="password" minlength="8" maxlength="100" autocomplete="new-password" required>
+            </div>
+            <button class="btn" type="submit">Зарегистрироваться</button>
+        </form>
+        <p class="auth-switch">Уже зарегистрированы? <a th:href="@{/login}">Войти</a></p>
+    </section>
+</main>
+</body>
+</html>
