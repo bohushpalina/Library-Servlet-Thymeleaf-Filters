@@ -18,3 +18,18 @@
 2026-11-28 14:17:19.125 INFO  [JettyShutdownThread] FrontController - Диспетчер остановлен
 2026-11-28 14:17:19.126 INFO  [JettyShutdownThread] AppContextListener - Остановка приложения
 2026-11-28 14:17:19.127 INFO  [JettyShutdownThread] JpaUtil - EntityManagerFactory закрыта
+2026-11-28 14:25:20.641 INFO  [main] AppContextListener - Запуск приложения 'Library' (контекст '/library', контейнер: jetty/11.0.24)
+2026-11-28 14:25:20.650 INFO  [main] JpaUtil - Создание EntityManagerFactory (persistence unit 'library_unit')
+2026-11-28 14:25:21.316 INFO  [main] /file:/home/polinwq_534/Загрузки/Study/WEB/Java_labs/Lab6_WEB/target/classes/_library_unit - EclipseLink, version: Eclipse Persistence Services - 5.0.2.v202609232232-1676bd166f61db85350f8124c9661db6e75f5e1e
+2026-11-28 14:25:22.092 INFO  [main] AppContextListener - Подключение к базе данных установлено
+2026-11-28 14:25:22.171 INFO  [main] FrontController - Диспетчер инициализирован, зарегистрировано маршрутов: 15
+2026-11-28 14:25:32.699 INFO  [qtp2079009730-61] LoggingFilter - Запрос: время=2026-11-28 14:25:32, метод=POST, URI=/library/logout, IP=[0:0:0:0:0:0:0:1], пользователь=-
+2026-11-28 14:25:32.710 INFO  [qtp2079009730-61] FrontController - Запрос: POST /logout от [0:0:0:0:0:0:0:1]
+2026-11-28 14:25:32.713 DEBUG [qtp2079009730-61] FrontController - Перенаправление на /login
+2026-11-28 14:25:32.731 INFO  [qtp2079009730-57] LoggingFilter - Запрос: время=2026-11-28 14:25:32, метод=GET, URI=/library/login, IP=[0:0:0:0:0:0:0:1], пользователь=-
+2026-11-28 14:25:32.733 INFO  [qtp2079009730-57] FrontController - Запрос: GET /login от [0:0:0:0:0:0:0:1]
+2026-11-28 14:25:36.479 INFO  [qtp2079009730-62] LoggingFilter - Запрос: время=2026-11-28 14:25:36, метод=GET, URI=/library/register, IP=[0:0:0:0:0:0:0:1], пользователь=-
+2026-11-28 14:25:36.480 INFO  [qtp2079009730-62] FrontController - Запрос: GET /register от [0:0:0:0:0:0:0:1]
+2026-11-28 14:25:47.283 INFO  [JettyShutdownThread] FrontController - Диспетчер остановлен
+2026-11-28 14:25:47.284 INFO  [JettyShutdownThread] AppContextListener - Остановка приложения
+2026-11-28 14:25:47.285 INFO  [JettyShutdownThread] JpaUtil - EntityManagerFactory закрыта

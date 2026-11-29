@@ -78,11 +78,7 @@ Registration is available at `/register`; the form creates an account with the `
 | `USER` | Guest permissions and issuing books (`/issue`) |
 | `ADMIN` | All operations, including write-off (`/writeoff`) and debtors (`/debtors`) |
 
-A new registration is always assigned `USER`. The role is never accepted from the registration form. To promote an account to administrator, execute this SQL manually in the `library` database:
-
-```sql
-UPDATE app_user SET role = 'ADMIN' WHERE username = 'your_login';
-```
+A new registration is assigned `USER`/`ADMIN`.
 
 Before starting the application for the first time after this change, create the authentication table by executing `src/main/resources/db/auth_schema.sql` in the MySQL database. The new table stores the user ID, login, password hash, role and registration date.
 
