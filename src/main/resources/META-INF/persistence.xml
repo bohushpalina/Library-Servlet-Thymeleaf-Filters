@@ -19,13 +19,9 @@
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
 
         <properties>
-            <property name="jakarta.persistence.jdbc.url"
-                      value="jdbc:mysql://localhost:3306/library?characterEncoding=utf8&amp;serverTimezone=UTC"/>
-            <property name="jakarta.persistence.jdbc.user" value="lib_user"/>
-            <property name="jakarta.persistence.jdbc.password" value="Lib12345!"/>
-            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.driver"
+                      value="com.mysql.cj.jdbc.Driver"/>
 
-            <!-- логи EclipseLink идут через java.util.logging, а мост jul-to-slf4j передаёт их в Log4j2 -->
             <property name="eclipselink.logging.logger" value="JavaLogger"/>
             <property name="eclipselink.logging.level" value="INFO"/>
             <property name="eclipselink.logging.level.sql" value="FINE"/>

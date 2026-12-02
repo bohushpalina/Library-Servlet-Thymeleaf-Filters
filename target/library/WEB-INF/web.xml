@@ -7,10 +7,7 @@
 
     <display-name>Library</display-name>
 
-    <!--
-        Цепочка фильтров. Фильтры выполняются в порядке объявления <filter-mapping>:
-        CharacterEncodingFilter -> LoggingFilter -> AuthenticationFilter -> AuthorizationFilter -> FrontController
-    -->
+
     <filter>
         <filter-name>CharacterEncodingFilter</filter-name>
         <filter-class>com.example.lab5_web.web.filter.CharacterEncodingFilter</filter-class>
@@ -32,7 +29,7 @@
         <filter-class>com.example.lab5_web.web.filter.AuthorizationFilter</filter-class>
     </filter>
 
-    <!-- 1. кодировка (также для страниц ошибок, которые контейнер отдаёт через ERROR-диспетчеризацию) -->
+    <!-- 1. кодировка -->
     <filter-mapping>
         <filter-name>CharacterEncodingFilter</filter-name>
         <url-pattern>/*</url-pattern>

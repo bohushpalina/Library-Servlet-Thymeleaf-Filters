@@ -7,6 +7,9 @@ import jakarta.persistence.Persistence;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /** Хранит единственный EntityManagerFactory приложения и выдаёт EntityManager для DAO. */
 public final class JpaUtil {
   private static final Logger log = LoggerFactory.getLogger(JpaUtil.class);
@@ -15,22 +18,64 @@ public final class JpaUtil {
 
   private JpaUtil() {}
 
+  /** Получение настроек подключения из переменных окружения. */
+  private static Map<String, Object> getDatabaseProperties() {
+    Map<String, Object> properties = new HashMap<>();
+
+    properties.put(
+        "jakarta.persistence.jdbc.url",
+        requiredEnv("DB_URL")
+    );
+
+    properties.put(
+        "jakarta.persistence.jdbc.user",
+        requiredEnv("DB_USER")
+    );
+
+    properties.put(
+        "jakarta.persistence.jdbc.password",
+        requiredEnv("DB_PASSWORD")
+    );
+
+    return properties;
+  }
+
+  /** Получение обязательной переменной окружения. */
+  private static String requiredEnv(String name) {
+    String value = System.getenv(name);
+
+    if (value == null || value.isBlank()) {
+      throw new IllegalStateException(
+          "Не задана переменная окружения: " + name
+      );
+    }
+
+    return value;
+  }
+
   public static synchronized EntityManagerFactory getEntityManagerFactory() {
     if (emf == null || !emf.isOpen()) {
       log.info("Создание EntityManagerFactory (persistence unit '{}')", UNIT_NAME);
-      emf = Persistence.createEntityManagerFactory(UNIT_NAME);
+
+      emf = Persistence.createEntityManagerFactory(
+          UNIT_NAME,
+          getDatabaseProperties()
+      );
     }
+
     return emf;
   }
 
   /**
-   * Если БД недоступна, фабрика сбрасывается, чтобы следующая попытка подключилась заново.
+   * Если БД недоступна, фабрика сбрасывается,
+   * чтобы следующая попытка подключилась заново.
    */
   public static synchronized EntityManager createEntityManager() throws LibraryException {
     try {
       return getEntityManagerFactory().createEntityManager();
     } catch (RuntimeException e) {
-      log.error("Не удалось создать EntityManager (проблема с подключением к БД?): {}", e.getMessage());
+      log.error("Не удалось создать EntityManager (проблема с подключением к БД?): {}",
+          e.getMessage());
       close();
       throw e;
     }
