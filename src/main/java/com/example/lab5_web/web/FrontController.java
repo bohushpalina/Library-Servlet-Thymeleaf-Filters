@@ -11,7 +11,10 @@ import com.example.lab5_web.web.security.SessionUser;
 import com.example.lab5_web.library.exception.LibraryException;
 import com.example.lab5_web.web.command.Command;
 import com.example.lab5_web.web.command.ViewResult;
-import com.example.lab5_web.web.command.admin.DebtorsCommand;
+import com.example.lab5_web.web.command.admin.AddBookCommand;
+import com.example.lab5_web.web.command.admin.AddBookFormCommand;
+import com.example.lab5_web.web.command.admin.AddCopyCommand;
+import com.example.lab5_web.web.command.admin.AddCopyFormCommand;
 import com.example.lab5_web.web.command.admin.WriteOffCommand;
 import com.example.lab5_web.web.command.admin.WriteOffFormCommand;
 import com.example.lab5_web.web.command.guest.ErrorCommand;
@@ -24,8 +27,13 @@ import com.example.lab5_web.web.command.guest.LoginFormCommand;
 import com.example.lab5_web.web.command.guest.LogoutCommand;
 import com.example.lab5_web.web.command.guest.RegisterCommand;
 import com.example.lab5_web.web.command.guest.RegisterFormCommand;
+import com.example.lab5_web.web.command.user.AddReaderCommand;
+import com.example.lab5_web.web.command.user.AddReaderFormCommand;
+import com.example.lab5_web.web.command.user.DebtorsCommand;
 import com.example.lab5_web.web.command.user.IssueCommand;
 import com.example.lab5_web.web.command.user.IssueFormCommand;
+import com.example.lab5_web.web.command.user.ReturnCommand;
+import com.example.lab5_web.web.command.user.ReturnFormCommand;
 import com.example.lab5_web.web.security.AccessPolicy;
 import jakarta.servlet.DispatcherType;
 import jakarta.servlet.ServletException;
@@ -69,14 +77,22 @@ public class FrontController extends HttpServlet {
     commands.put("GET /copies", new FreeCopiesCommand(bookDao, lookupDao));
     commands.put("GET /error", new ErrorCommand());
 
-    // --- USER и ADMIN: выдача книг (пакет command.user) ---
+    // --- USER и ADMIN: выдача, возврат, должники, читатель (пакет command.user) ---
     commands.put("GET /issue", new IssueFormCommand(lookupDao));
     commands.put("POST /issue", new IssueCommand(loanDao, lookupDao));
+    commands.put("GET /return", new ReturnFormCommand(lookupDao));
+    commands.put("POST /return", new ReturnCommand(loanDao, lookupDao));
+    commands.put("GET /debtors", new DebtorsCommand(readerDao));
+    commands.put("GET /addreader", new AddReaderFormCommand(userDao, lookupDao));
+    commands.put("POST /addreader", new AddReaderCommand(readerDao));
 
-    // --- только ADMIN: списание и должники (пакет command.admin) ---
+    // --- только ADMIN: списание, добавление книг и экземпляров (пакет command.admin) ---
     commands.put("GET /writeoff", new WriteOffFormCommand(lookupDao));
     commands.put("POST /writeoff", new WriteOffCommand(bookCopyDao, lookupDao));
-    commands.put("GET /debtors", new DebtorsCommand(readerDao));
+    commands.put("GET /addbook", new AddBookFormCommand(lookupDao));
+    commands.put("POST /addbook", new AddBookCommand(bookDao));
+    commands.put("GET /addcopy", new AddCopyFormCommand(lookupDao));
+    commands.put("POST /addcopy", new AddCopyCommand(bookCopyDao));
 
     // маршрут без записи в AccessPolicy фильтры считают защищённым (USER) - предупредим об этом при запуске
     commands.keySet().forEach(key -> {

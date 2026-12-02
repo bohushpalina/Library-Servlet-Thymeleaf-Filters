@@ -8,7 +8,7 @@ import com.example.lab5_web.library.dao.LookupDao;
 import com.example.lab5_web.library.exception.LibraryException;
 import jakarta.servlet.http.HttpServletRequest;
 
-/** Операция 2 (ЛР3): найти свободные экземпляры книги по названию. */
+/** Операция 2 (ЛР3): найти свободные экземпляры книги по названию (пустое название - все книги). */
 public class FreeCopiesCommand implements Command {
   private final BookDao bookDao;
   private final LookupDao lookupDao;
@@ -23,7 +23,7 @@ public class FreeCopiesCommand implements Command {
     ViewResult result = ViewResult.view("copies").with("books", lookupDao.books());
 
     String title = request.getParameter("title");
-    if (title != null && !title.isBlank()) {
+    if (title != null) {
       title = title.trim();
       result.with("searched", true)
           .with("selectedTitle", title)

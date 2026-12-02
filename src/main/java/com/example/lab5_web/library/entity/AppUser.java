@@ -26,6 +26,9 @@ public class AppUser implements Serializable {
   @Column(name = "registered_at", nullable = false)
   private LocalDateTime registeredAt;
 
+  @Column(name = "reader_id", unique = true)
+  private Integer readerId;
+
   public AppUser() {}
 
   public AppUser(String username, String passwordHash, UserRole role, LocalDateTime registeredAt) {
@@ -45,4 +48,6 @@ public class AppUser implements Serializable {
   public void setRole(UserRole role) { this.role = role; }
   public LocalDateTime getRegisteredAt() { return registeredAt; }
   public void setRegisteredAt(LocalDateTime registeredAt) { this.registeredAt = registeredAt; }
+  public Integer getReaderId() { return readerId; }
+  public void setReaderId(Integer readerId) { this.readerId = readerId; }
 }

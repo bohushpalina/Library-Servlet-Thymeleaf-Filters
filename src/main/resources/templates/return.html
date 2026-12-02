@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Возврат книги')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main class="page">
+    <div th:replace="~{fragments :: flash}"></div>
+
+    <section class="toolbar">
+        <div class="pill"><h1 class="display">Возврат книги</h1></div>
+        <span class="label" th:unless="${#lists.isEmpty(loans)}">
+            Книг на руках: <b th:text="${#lists.size(loans)}">0</b>
+        </span>
+    </section>
+
+    <div class="block empty" th:if="${#lists.isEmpty(loans)}">Невозвращённых книг нет.</div>
+
+    <section class="cards" th:unless="${#lists.isEmpty(loans)}">
+        <article class="card" th:each="l : ${loans}">
+            <span class="tag" th:text="'Выдача ' + ${l.id}">Выдача 1</span>
+            <h3 th:text="${l.bookCopy.book.title}">Название</h3>
+            <span class="meta" th:text="'Инв. ' + ${l.bookCopy.inventoryNumber}">Инв. INV-0001</span>
+            <span class="meta" th:text="'Читатель: ' + ${l.reader.fullName}">Читатель</span>
+            <span class="meta" th:text="'Выдана: ' + ${#temporals.format(l.issueDate, 'dd.MM.yyyy')}">Выдана</span>
+            <span class="meta overdue" th:if="${l.issueDate.isBefore(overdueBefore)}">Просрочена</span>
+            <form class="spacer" th:action="@{/return}" method="post">
+                <input type="hidden" name="loanId" th:value="${l.id}">
+                <button class="btn" type="submit">Вернуть</button>
+            </form>
+        </article>
+    </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

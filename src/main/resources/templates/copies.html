@@ -9,8 +9,8 @@
     <section class="toolbar">
         <div class="pill"><h1 class="display">Свободные экземпляры</h1></div>
         <form class="inline-form" th:action="@{/copies}" method="get">
-            <select id="title" name="title" aria-label="Книга" required>
-                <option value="">Выберите книгу</option>
+            <select id="title" name="title" aria-label="Книга">
+                <option value="" th:selected="${searched and #strings.isEmpty(selectedTitle)}">Все книги</option>
                 <option th:each="b : ${books}" th:value="${b.title}" th:text="${b.title}"
                         th:selected="${b.title == selectedTitle}">Книга</option>
             </select>
@@ -20,17 +20,19 @@
 
     <div th:if="${searched}">
         <div class="block empty" th:if="${#lists.isEmpty(copies)}">
-            Свободных экземпляров книги «<span th:text="${selectedTitle}"></span>» нет.
+            <span th:if="${#strings.isEmpty(selectedTitle)}">Свободных экземпляров нет.</span>
+            <span th:unless="${#strings.isEmpty(selectedTitle)}">Свободных экземпляров книги «<span th:text="${selectedTitle}"></span>» нет.</span>
         </div>
         <section class="cards" th:unless="${#lists.isEmpty(copies)}">
             <article class="card" th:each="c : ${copies}">
                 <span class="tag" th:text="'ID ' + ${c.id}">ID 1</span>
                 <h3 th:text="${c.inventoryNumber}">INV-0001</h3>
-                <span class="meta">Инвентарный номер экземпляра</span>
+                <span class="meta" th:text="${c.book.title}">Название книги</span>
+                <span class="meta spacer">Инвентарный номер экземпляра</span>
             </article>
         </section>
     </div>
-    <div class="block empty" th:unless="${searched}">Выберите книгу и нажмите «Найти».</div>
+    <div class="block empty" th:unless="${searched}">Выберите книгу или «Все книги» и нажмите «Найти».</div>
 </main>
 <footer th:replace="~{fragments :: footer}"></footer>
 </body>

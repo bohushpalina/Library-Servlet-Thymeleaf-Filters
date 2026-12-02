@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Читатель')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main class="page">
+    <div th:replace="~{fragments :: flash}"></div>
+
+    <h1 class="section-title" th:text="${isAdmin} ? 'Добавление читателя' : 'Мой читатель'">Читатель</h1>
+
+    <section class="block" th:if="${ownReader != null}">
+        <p class="label">Пользователь может создать только одного читателя. Ваши данные уже сохранены.</p>
+        <div class="kv-list">
+            <div class="kv"><span class="label">ID</span><b th:text="${ownReader.id}">1</b></div>
+            <div class="kv"><span class="label">ФИО</span><b th:text="${ownReader.fullName}">ФИО</b></div>
+            <div class="kv"><span class="label">Телефон</span><b th:text="${ownReader.phone}">+375...</b></div>
+            <div class="kv"><span class="label">Адрес</span><b th:text="${ownReader.address}">Адрес</b></div>
+        </div>
+    </section>
+
+    <form class="block" th:if="${ownReader == null}" th:action="@{/addreader}" method="post">
+        <p class="label" th:if="${isAdmin}">Администратор может добавлять любое количество читателей.</p>
+        <p class="label" th:unless="${isAdmin}">Вы можете создать только одного читателя: это ваши собственные данные.</p>
+        <div class="field">
+            <label class="label" for="fullName">ФИО</label>
+            <input id="fullName" name="fullName" type="text" minlength="2" maxlength="255" required>
+        </div>
+        <div class="field">
+            <label class="label" for="phone">Телефон</label>
+            <input id="phone" name="phone" type="text" minlength="5" maxlength="20" placeholder="+375 29 123-45-67" required>
+        </div>
+        <div class="field">
+            <label class="label" for="address">Адрес</label>
+            <input id="address" name="address" type="text" maxlength="255" required>
+        </div>
+        <div class="strip" style="margin-top:18px">
+            <button class="btn" type="submit" th:text="${isAdmin} ? 'Добавить читателя' : 'Сохранить данные'">Сохранить</button>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Добавление книги')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main class="page">
+    <div th:replace="~{fragments :: flash}"></div>
+
+    <h1 class="section-title">Добавление книги</h1>
+
+    <form class="block" th:action="@{/addbook}" method="post">
+        <p class="label">Книга добавляется без экземпляров. Экземпляры добавляются отдельно.</p>
+        <div class="field">
+            <label class="label" for="title">Название</label>
+            <input id="title" name="title" type="text" maxlength="255" required>
+        </div>
+        <div class="field">
+            <label class="label" for="publisher">Издательство</label>
+            <input id="publisher" name="publisher" type="text" maxlength="255" required>
+        </div>
+        <div class="field">
+            <label class="label" for="publishYear">Год издания</label>
+            <input id="publishYear" name="publishYear" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required>
+        </div>
+        <div class="field">
+            <label class="label" for="authorIds">Авторы из списка (Ctrl или Cmd для выбора нескольких)</label>
+            <select id="authorIds" name="authorIds" multiple size="6">
+                <option th:each="a : ${authors}" th:value="${a.id}" th:text="${a.fullName}">Автор</option>
+            </select>
+        </div>
+        <div class="field">
+            <label class="label" for="newAuthors">Новые авторы (через точку с запятой)</label>
+            <input id="newAuthors" name="newAuthors" type="text" placeholder="Лев Толстой; Фёдор Достоевский">
+        </div>
+        <div class="strip" style="margin-top:18px">
+            <button class="btn" type="submit">Добавить книгу</button>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

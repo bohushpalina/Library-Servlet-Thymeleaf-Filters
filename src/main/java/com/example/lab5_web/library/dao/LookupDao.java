@@ -48,6 +48,12 @@ public class LookupDao {
             + "ORDER BY b.title, bc.id", BookCopy.class);
   }
 
+  public List<Loan> openLoans() throws LibraryException {
+    return query("текущих выдач",
+        "SELECT l FROM Loan l JOIN FETCH l.bookCopy bc JOIN FETCH bc.book JOIN FETCH l.reader "
+            + "WHERE l.returnDate IS NULL ORDER BY l.issueDate, l.id", Loan.class);
+  }
+
   // поиск одной сущности по id (для сообщений пользователю)
   public <T> T find(Class<T> type, int id) throws LibraryException {
     log.info("БД: поиск {} с id {}", type.getSimpleName(), id);

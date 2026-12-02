@@ -66,6 +66,45 @@ public class LoanDao {
     }
   }
 
+  public void returnBook(int loanId) throws LibraryException {
+    log.info("БД: возврат книги по выдаче {}", loanId);
+    EntityManager em = null;
+    EntityTransaction tx = null;
+    try {
+      em = JpaUtil.createEntityManager();
+      tx = em.getTransaction();
+      tx.begin();
+
+      Loan loan = em.find(Loan.class, loanId, LockModeType.PESSIMISTIC_WRITE);
+      if (loan == null) {
+        log.warn("БД: выдача {} не найдена", loanId);
+        throw new LibraryException(ErrorCode.LOAN_NOT_FOUND,
+            "Выдача с ID " + loanId + " не найдена");
+      }
+      if (loan.getReturnDate() != null) {
+        log.warn("БД: выдача {} уже закрыта", loanId);
+        throw new LibraryException(ErrorCode.LOAN_ALREADY_RETURNED,
+            "Эта книга уже возвращена");
+      }
+
+      loan.setReturnDate(LocalDate.now());
+      tx.commit();
+      log.info("БД: книга по выдаче {} возвращена", loanId);
+    } catch (PersistenceException e) {
+      log.error("БД: не удалось оформить возврат по выдаче {}", loanId, e);
+      throw new LibraryException(ErrorCode.TRANSACTION_ERROR,
+          "Не удалось оформить возврат книги", e);
+    } finally {
+      if (tx != null && tx.isActive()) {
+        tx.rollback();
+        log.warn("БД: транзакция возврата по выдаче {} откатана", loanId);
+      }
+      if (em != null) {
+        em.close();
+      }
+    }
+  }
+
   // Число открытых выдач экземпляра (Criteria API)
   private long countOpenLoans(EntityManager em, int copyId) {
     CriteriaBuilder cb = em.getCriteriaBuilder();

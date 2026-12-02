@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Добавление экземпляра')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main class="page">
+    <div th:replace="~{fragments :: flash}"></div>
+
+    <h1 class="section-title">Добавление экземпляра</h1>
+
+    <div class="block empty" th:if="${#lists.isEmpty(books)}">
+        В каталоге нет книг. Сначала <a th:href="@{/addbook}">добавьте книгу</a>.
+    </div>
+
+    <form class="block" th:unless="${#lists.isEmpty(books)}" th:action="@{/addcopy}" method="post">
+        <p class="label">Выберите книгу и укажите уникальный инвентарный номер нового экземпляра.</p>
+        <div class="field">
+            <label class="label" for="bookId">Книга</label>
+            <select id="bookId" name="bookId" required>
+                <option value="">Выберите книгу</option>
+                <option th:each="b : ${books}" th:value="${b.id}"
+                        th:text="'[' + ${b.id} + '] ' + ${b.title} + ' (' + ${b.publisher} + ', ' + ${b.publishYear} + ')'">Книга</option>
+            </select>
+        </div>
+        <div class="field">
+            <label class="label" for="inventoryNumber">Инвентарный номер</label>
+            <input id="inventoryNumber" name="inventoryNumber" type="text" maxlength="50" required>
+        </div>
+        <div class="strip" style="margin-top:18px">
+            <button class="btn" type="submit">Добавить экземпляр</button>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

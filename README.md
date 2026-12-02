@@ -1,6 +1,10 @@
 # Library-Servlet-Thymeleaf
 
-A server-rendered web application for managing a book library, built with Java Servlets and Thymeleaf. A single front controller servlet receives every HTTP request and dispatches it to a dedicated command (controller), which works with a JPA-based DAO layer on top of MySQL and renders the result through Thymeleaf templates. The application is packaged as a WAR and runs on Jetty (`mvn jetty:run`).
+## Live Demo
+
+[Open the deployed application](https://library-servlet-thymeleaf-filters.onrender.com)
+
+A server-rendered web application for managing a book library, built with Java Servlets and Thymeleaf. A single front controller servlet receives every HTTP request and dispatches it to a dedicated command (controller), which works with a JPA-based DAO layer and renders the result through Thymeleaf templates. The application is packaged as a WAR: it runs locally on Jetty (`mvn jetty:run`) and is deployed in Docker on Apache Tomcat 10.1 through Render. The deployed application uses TiDB Cloud Starter, a MySQL-compatible database.
 
 ## About the Project
 
@@ -9,9 +13,9 @@ Library-Servlet-Thymeleaf is the web version of the library application develope
 The application allows users to:
 
 - register, sign in and sign out;
-- find books by author and free copies of a book by its title;
-- issue a book copy to a reader (USER and ADMIN);
-- write off a book copy and list debtors (ADMIN);
+- find books by author and free copies of a book by its title (everyone, including guests; an empty title shows all free copies);
+- issue a book copy to a reader, accept a returned book, list debtors and create a reader profile (USER and ADMIN; a USER can create only one reader, an ADMIN any number);
+- add a new book with its authors, add a new copy of an existing book and write off a book copy (ADMIN);
 - see how many times they have visited the site and when the previous visit was.
 
 ## Main Features
@@ -38,12 +42,20 @@ Every user operation is a separate class implementing the `Command` interface. A
 | `POST /logout` | `LogoutCommand` | invalidate the current session |
 | `GET /403` | `ForbiddenCommand` | access denied page |
 | `GET /books` | `FindBooksCommand` | books by author |
-| `GET /copies` | `FreeCopiesCommand` | free copies of a book |
+| `GET /copies` | `FreeCopiesCommand` | free copies of a book (or of all books) |
 | `GET /issue` | `IssueFormCommand` | issue form |
 | `POST /issue` | `IssueCommand` | issue a copy to a reader |
+| `GET /return` | `ReturnFormCommand` | list of books currently on loan |
+| `POST /return` | `ReturnCommand` | accept a returned book |
+| `GET /debtors` | `DebtorsCommand` | readers in debt |
+| `GET /addreader` | `AddReaderFormCommand` | reader form (USER: own reader data) |
+| `POST /addreader` | `AddReaderCommand` | create a reader |
+| `GET /addbook` | `AddBookFormCommand` | add-book form |
+| `POST /addbook` | `AddBookCommand` | add a book with its authors |
+| `GET /addcopy` | `AddCopyFormCommand` | add-copy form |
+| `POST /addcopy` | `AddCopyCommand` | add a copy of an existing book |
 | `GET /writeoff` | `WriteOffFormCommand` | write-off form |
 | `POST /writeoff` | `WriteOffCommand` | write off a copy |
-| `GET /debtors` | `DebtorsCommand` | readers in debt |
 | `GET /error` | `ErrorCommand` | error page for container-level errors |
 
 GET commands only read data. POST commands change the database and redirect (Post/Redirect/Get), so refreshing a page never repeats an operation.
@@ -68,19 +80,34 @@ CharacterEncodingFilter -> LoggingFilter -> AuthenticationFilter -> Authorizatio
 - `AuthenticationFilter` allows public resources, checks that a user is stored in the session and redirects unauthenticated requests to `/login`.
 - `AuthorizationFilter` determines the role of the current user, compares it with the role required by the resource (`AccessPolicy`) and rejects forbidden operations with HTTP 403 (`403.html`).
 
-The order is fixed by the `<filter-mapping>` declarations in `web.xml`. Access rules live in one place, `AccessPolicy`, and the commands are grouped by access level: `command.guest`, `command.user` (issuing books) and `command.admin` (write-off, debtors).
+The order is fixed by the `<filter-mapping>` declarations in `web.xml`. Access rules live in one place, `AccessPolicy`, and the commands are grouped by access level: `command.guest`, `command.user` (issuing and returning books, debtors, reader profile) and `command.admin` (adding books and copies, write-off).
 
 Registration is available at `/register`; the form creates an account with the `USER` role. The password is not stored in plain text: `PasswordHasher` uses PBKDF2-HMAC-SHA256 with an individual random salt. Login checks the hash and creates a new `HttpSession` with a `SessionUser` object. Logout invalidates the session.
 
 | Role | Permissions |
 |---|---|
-| `GUEST` | Home page and book catalogue (`/`, `/books`, `/copies`) |
-| `USER` | Guest permissions and issuing books (`/issue`) |
-| `ADMIN` | All operations, including write-off (`/writeoff`) and debtors (`/debtors`) |
+| `GUEST` | Home page and book catalogue: books by author and free copies by title (`/`, `/books`, `/copies`) |
+| `USER` | Guest permissions, issuing books (`/issue`), returning books (`/return`), debtors (`/debtors`) and creating one own reader profile (`/addreader`) |
+| `ADMIN` | All operations: USER permissions with any number of readers (`/addreader`), adding books (`/addbook`), adding copies (`/addcopy`) and write-off (`/writeoff`) |
+
+### Readers
+
+A reader is a library card holder (`reader` table) and is not the same thing as an account. An `ADMIN` can create any number of readers; they are not linked to any account. A `USER` can create exactly one reader, which stores their own data: the reader ID is saved in `app_user.reader_id` in the same transaction as the reader itself (the account row is locked with `SELECT ... FOR UPDATE`), so a second reader cannot be created even by two simultaneous requests. After that, the `/addreader` page shows the saved data instead of the form.
+
+### Adding Books and Copies (ADMIN)
+
+- `/addbook` creates a book (title, publisher, four-digit publish year) and links it to authors chosen from the list and/or new authors typed separated by `;`. An author with the same name is reused instead of duplicated. A book with the same title, publisher and year is rejected.
+- `/addcopy` creates a physical copy of an existing book with a unique inventory number. A new copy is free right away and appears in free copies, in the issue form and in the write-off form.
+
+### Returning Books
+
+`/return` shows every loan without a return date (book, inventory number, reader, issue date, an overdue mark after one month). The button sets the return date of the loan in a transaction with a pessimistic lock, so the same book cannot be returned twice. After the return the copy is free again.
 
 A new registration is assigned `USER`/`ADMIN`.
 
-Before starting the application for the first time after this change, create the authentication table by executing `src/main/resources/db/auth_schema.sql` in the MySQL database. The new table stores the user ID, login, password hash, role and registration date.
+Before starting the application for the first time, create the authentication table by executing `src/main/resources/db/auth_schema.sql` in the MySQL database. The table stores the user ID, login, password hash, role, registration date and the ID of the user's own reader (`reader_id`, empty until the user creates a reader).
+
+If the `app_user` table already exists from the previous version, execute `src/main/resources/db/reader_link_migration.sql` instead: it adds the `reader_id` column with a unique key and a foreign key to `reader`. Without this column login and registration do not work, because JPA maps it.
 
 ## Sessions and Cookies
 
@@ -124,7 +151,7 @@ FrontController (Dispatcher Servlet, "/")
     │       ↓
     │   DAO (BookDao, BookCopyDao, LoanDao, ReaderDao, LookupDao, UserDao)
     │       ↓
-    │   EntityManager / Criteria API → EclipseLink → MySQL
+    │   EntityManager / Criteria API → EclipseLink → MySQL / TiDB Cloud
     ├── VisitTracker (session + cookies)
     └── TemplateRenderer (Thymeleaf) → HTML page
 ```
@@ -139,7 +166,7 @@ FrontController (Dispatcher Servlet, "/")
 | `Reader` | `reader` | library reader (name, phone, address) |
 | `Librarian` | `librarian` | librarian who issues books |
 | `Loan` | `loan` | loan (copy, reader, librarian, issue date, return date) |
-| `AppUser` | `app_user` | login, password hash, role and registration date |
+| `AppUser` | `app_user` | login, password hash, role, registration date and the user's own reader (`reader_id`) |
 
 ## Project Structure
 
@@ -165,9 +192,9 @@ Lab5_WEB/
     │       └── command/    (Command, ViewResult, Params; guest/, user/, admin/ with *Command)
     ├── resources/
     │   ├── META-INF/persistence.xml
-    │   ├── db/auth_schema.sql
+    │   ├── db/             (auth_schema.sql, reader_link_migration.sql)
     │   ├── log4j2.xml
-    │   └── templates/      (fragments, home, login, register, 403, books, copies, issue, writeoff, debtors, error)
+    │   └── templates/      (fragments, home, login, register, 403, books, copies, issue, return, debtors, addreader, addbook, addcopy, writeoff, error)
     └── webapp/
         ├── WEB-INF/web.xml
         └── static/         (css/style.css, library.jpg)
@@ -175,31 +202,61 @@ Lab5_WEB/
 
 ## Technology Stack
 
-- Java 17+
-- Jakarta Servlet 5.0, Jetty 11 (Jetty Maven Plugin)
+- Java 21
+- Jakarta Servlet 5.0, Jetty 11 (Jetty Maven Plugin, local development)
+- Apache Tomcat 10.1 (deployment runtime)
 - Thymeleaf 3.1
 - Jakarta Persistence API 3.2, EclipseLink 5.0.2 (provider and Metamodel Generator)
-- MySQL and MySQL Connector/J
+- MySQL for local development; TiDB Cloud Starter (MySQL-compatible) for deployment
+- MySQL Connector/J
 - SLF4J and Log4j2
 - Maven (WAR packaging)
+- Docker (multi-stage image build)
+- Render (Web Service hosting)
 - HTML5 and CSS3
+
+## Deployment
+
+The application is hosted using the following services and tools:
+
+| Component | Technology | Purpose |
+|---|---|---|
+| Application hosting | Render Web Service (Free) | Runs the public web application |
+| Containerization | Docker | Builds a reproducible application image |
+| Build stage | Maven with Eclipse Temurin JDK 21 | Compiles the project and packages the WAR |
+| Servlet container | Apache Tomcat 10.1 | Runs the deployed WAR |
+| Database hosting | TiDB Cloud Starter | Stores application data in MySQL compatibility mode |
+| Source code | GitHub | Stores the project repository connected to Render |
+
+The Dockerfile uses a multi-stage build: Maven builds the WAR in the first stage, then the resulting artifact is copied into the Tomcat image. Render builds and deploys this image from the GitHub repository.
+
+Database credentials are provided to the Render service through the `DB_URL`, `DB_USER` and `DB_PASSWORD` environment variables. The connection to TiDB uses the MySQL Connector/J driver and TLS verification.
 
 ## Database Setup
 
-Create a MySQL database named `library` with the tables `author`, `book`, `book_author`, `book_copy`, `librarian`, `reader` and `loan`, and a user that has access to it. The schema is not generated by JPA. For authentication, also execute `src/main/resources/db/auth_schema.sql` to create `app_user`.
+For local development, create a MySQL database named `library` with the tables `author`, `book`, `book_author`, `book_copy`, `librarian`, `reader` and `loan`, and a user that has access to it. The schema is not generated by JPA. For authentication, also execute `src/main/resources/db/auth_schema.sql` to create `app_user` (after the `reader` table exists, because `app_user.reader_id` references it). An existing `app_user` table is updated with `src/main/resources/db/reader_link_migration.sql`.
+
+The deployed application uses a TiDB Cloud Starter instance in MySQL compatibility mode. The local database was exported with `mysqldump` and imported into the TiDB database named `library`.
 
 ## Configuration
 
-Database access is configured in `src/main/resources/META-INF/persistence.xml`:
+Database connection settings are supplied to `JpaUtil` through environment variables:
 
-```xml
-<property name="jakarta.persistence.jdbc.url"
-          value="jdbc:mysql://localhost:3306/library?characterEncoding=utf8&amp;serverTimezone=UTC"/>
-<property name="jakarta.persistence.jdbc.user" value="YOUR_USER"/>
-<property name="jakarta.persistence.jdbc.password" value="YOUR_PASSWORD"/>
+- `DB_URL` - JDBC connection URL;
+- `DB_USER` - database username;
+- `DB_PASSWORD` - database password.
+
+For local MySQL, set the variables before starting the application:
+
+```bash
+export DB_URL="jdbc:mysql://localhost:3306/library?characterEncoding=utf8&serverTimezone=UTC"
+export DB_USER="lib_user"
+export DB_PASSWORD="YOUR_PASSWORD"
 ```
 
-Replace `YOUR_USER` and `YOUR_PASSWORD` with your own credentials and do not commit real passwords.
+For the deployed TiDB instance, `DB_URL` uses the TiDB host, port `4000`, database `library` and TLS verification (`sslMode=VERIFY_IDENTITY`). The actual connection values are stored in Render Environment Variables, not in the repository.
+
+Do not commit real database credentials.
 
 ## Running the Application
 
@@ -230,7 +287,7 @@ The result is `target/library.war`. The application writes its log to `logs/libr
 - server-side templating with Thymeleaf and fragments;
 - HTTP sessions and cookies;
 - Post/Redirect/Get and one-time flash messages;
-- JPA, Criteria API and Metamodel API in the DAO layer;
+- JPA, Criteria API and Metamodel API in the DAO layer, including transactions with pessimistic locking for issuing, returning and creating a user's single reader;
 - centralized error handling with a user-friendly error page;
 - logging with SLF4J and Log4j2.
 

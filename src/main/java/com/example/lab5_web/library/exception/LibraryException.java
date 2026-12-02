@@ -7,7 +7,14 @@ public class LibraryException extends Exception {
     TRANSACTION_ERROR,
     COPY_NOT_FOUND,
     COPY_NOT_AVAILABLE,
-    DB_UNAVAILABLE
+    DB_UNAVAILABLE,
+    BOOK_NOT_FOUND,
+    BOOK_EXISTS,
+    INVENTORY_EXISTS,
+    LOAN_NOT_FOUND,
+    LOAN_ALREADY_RETURNED,
+    USER_NOT_FOUND,
+    READER_LIMIT_REACHED
   }
 
   private final ErrorCode errorCode;

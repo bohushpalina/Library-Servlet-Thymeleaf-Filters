@@ -225,3 +225,15 @@ option { background: var(--ink); color: var(--yellow); }
     .account { margin-left: 0; }
     .auth-card { padding: 25px 20px; }
 }
+
+/*  поля ввода, множественный выбор, просрочка  */
+.field input {
+    width: 100%; padding: 13px 14px; border-radius: 12px; font: inherit; font-size: 14px;
+    background: var(--ink); color: var(--yellow); border: 1px solid var(--copper);
+}
+.field input:focus { outline: none; border-color: var(--chat); box-shadow: 0 0 0 3px rgba(247, 158, 58, .25); }
+.field input::placeholder { color: var(--muted); }
+select[multiple] { padding: 8px; }
+select[multiple] option { padding: 6px 8px; border-radius: 8px; }
+.card .overdue { color: var(--chat); font-weight: 700; }
+.topbar-inner { column-gap: 18px; }

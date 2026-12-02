@@ -83,6 +83,22 @@ public class UserDao {
     }
   }
 
+  public AppUser findById(Long id) throws LibraryException {
+    EntityManager em = null;
+    try {
+      em = JpaUtil.createEntityManager();
+      return em.find(AppUser.class, id);
+    } catch (PersistenceException e) {
+      log.error("Ошибка БД при поиске пользователя с id {}", id, e);
+      throw new LibraryException(ErrorCode.QUERY_ERROR,
+              "Не удалось получить данные пользователя. Попробуйте позже.", e);
+    } finally {
+      if (em != null) {
+        em.close();
+      }
+    }
+  }
+
   private void rollback(EntityTransaction tx) {
     if (tx != null && tx.isActive()) {
       try {

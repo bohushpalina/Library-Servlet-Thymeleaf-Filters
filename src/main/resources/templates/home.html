@@ -30,7 +30,7 @@
         <article class="card">
             <span class="tag">Назначение</span>
             <h3>Учёт книг</h3>
-            <span class="meta">Каталог книг и авторов, учёт физических экземпляров, выдача книг читателям и контроль должников.</span>
+            <span class="meta">Каталог книг и авторов, учёт физических экземпляров, выдача и возврат книг, читатели и контроль должников.</span>
         </article>
         <article class="card">
             <span class="tag">Данные</span>
@@ -71,11 +71,24 @@
         <a class="col-card" th:if="${canIssue}" th:href="@{/issue}">
             <span class="num">03</span><h3>Выдача книги</h3><p>Оформление выдачи экземпляра читателю</p>
         </a>
-        <a class="col-card" th:if="${isAdmin}" th:href="@{/writeoff}">
-            <span class="num">04</span><h3>Списание</h3><p>Пометить экземпляр списанным</p>
+        <a class="col-card" th:if="${canIssue}" th:href="@{/return}">
+            <span class="num">04</span><h3>Возврат книги</h3><p>Принять книгу, которую взял читатель</p>
         </a>
-        <a class="col-card" th:if="${isAdmin}" th:href="@{/debtors}">
+        <a class="col-card" th:if="${canIssue}" th:href="@{/debtors}">
             <span class="num">05</span><h3>Должники</h3><p>Читатели, не вернувшие книгу больше месяца</p>
+        </a>
+        <a class="col-card" th:if="${canIssue}" th:href="@{/addreader}">
+            <span class="num">06</span><h3 th:text="${isAdmin} ? 'Добавление читателя' : 'Мой читатель'">Читатель</h3>
+            <p th:text="${isAdmin} ? 'Регистрация любого количества читателей' : 'Ваши собственные данные читателя'">Читатель</p>
+        </a>
+        <a class="col-card" th:if="${isAdmin}" th:href="@{/addbook}">
+            <span class="num">07</span><h3>Добавление книги</h3><p>Новая книга с авторами в каталог</p>
+        </a>
+        <a class="col-card" th:if="${isAdmin}" th:href="@{/addcopy}">
+            <span class="num">08</span><h3>Добавление экземпляра</h3><p>Новый физический экземпляр существующей книги</p>
+        </a>
+        <a class="col-card" th:if="${isAdmin}" th:href="@{/writeoff}">
+            <span class="num">09</span><h3>Списание</h3><p>Пометить экземпляр списанным</p>
         </a>
     </section>
 </main>

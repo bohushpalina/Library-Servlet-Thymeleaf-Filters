@@ -22,11 +22,15 @@ public final class AccessPolicy {
       Map.entry("/logout", UserRole.GUEST),
       Map.entry("/403", UserRole.GUEST),
       Map.entry("/error", UserRole.GUEST),
-      // command.user: выдача книг
+      // command.user: выдача, возврат, должники, читатель
       Map.entry("/issue", UserRole.USER),
-      // command.admin: списание и должники
+      Map.entry("/return", UserRole.USER),
+      Map.entry("/debtors", UserRole.USER),
+      Map.entry("/addreader", UserRole.USER),
+      // command.admin: списание, добавление книг и экземпляров
       Map.entry("/writeoff", UserRole.ADMIN),
-      Map.entry("/debtors", UserRole.ADMIN));
+      Map.entry("/addbook", UserRole.ADMIN),
+      Map.entry("/addcopy", UserRole.ADMIN));
 
   private AccessPolicy() {}
 
