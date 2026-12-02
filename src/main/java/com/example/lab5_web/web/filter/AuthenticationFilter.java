@@ -15,10 +15,7 @@ import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 
-/**
- * Третий фильтр цепочки: аутентификация. Пропускает общедоступные ресурсы,
- * для остальных проверяет наличие пользователя в сессии и отправляет неавторизованных на /login.
- */
+
 public class AuthenticationFilter implements Filter {
   private static final Logger log = LoggerFactory.getLogger(AuthenticationFilter.class);
 

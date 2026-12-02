@@ -8,11 +8,7 @@ import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import java.io.IOException;
 
-/**
- * Первый фильтр цепочки: единая кодировка приложения (UTF-8).
- * Выполняется до чтения параметров запроса, поэтому остальные фильтры и контроллеры
- * получают корректно декодированные данные.
- */
+
 public class CharacterEncodingFilter implements Filter {
   private String encoding = "UTF-8";
 

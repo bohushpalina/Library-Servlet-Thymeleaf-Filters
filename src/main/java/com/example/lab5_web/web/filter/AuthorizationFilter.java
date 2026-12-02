@@ -16,10 +16,7 @@ import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 
-/**
- * Четвёртый фильтр цепочки: авторизация. Определяет роль текущего пользователя,
- * сверяет её с ролью, которую требует ресурс, и запрещает недоступные операции (HTTP 403).
- */
+
 public class AuthorizationFilter implements Filter {
   private static final Logger log = LoggerFactory.getLogger(AuthorizationFilter.class);
 
@@ -38,7 +35,7 @@ public class AuthorizationFilter implements Filter {
       log.warn("Доступ запрещён: {} {} (нужна роль {}), пользователь={}, роль={}, IP={}",
           httpRequest.getMethod(), LogUtil.clean(path), required,
           user == null ? "-" : user.getUsername(), actual, httpRequest.getRemoteAddr());
-      // страница 403.html показывается через error-page из web.xml (метод запроса при этом не важен)
+      // страница 403.html показывается через error-page из web.xml s
       httpResponse.sendError(HttpServletResponse.SC_FORBIDDEN);
       return;
     }

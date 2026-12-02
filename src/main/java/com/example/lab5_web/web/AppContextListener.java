@@ -16,7 +16,7 @@ public class AppContextListener implements ServletContextListener {
 
   @Override
   public void contextInitialized(ServletContextEvent event) {
-    // логи (java.util.logging) направляются в SLF4J -> Log4j2
+    // логи (java.util.logging) направляются в Log4j2
     SLF4JBridgeHandler.removeHandlersForRootLogger();
     SLF4JBridgeHandler.install();
 

@@ -16,10 +16,7 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-/**
- * Второй фильтр цепочки: журнал обращений. Для каждого запроса записывает дату и время,
- * HTTP-метод, URI, IP-адрес клиента и имя авторизованного пользователя (если он есть).
- */
+
 public class LoggingFilter implements Filter {
   private static final Logger log = LoggerFactory.getLogger(LoggingFilter.class);
   private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");

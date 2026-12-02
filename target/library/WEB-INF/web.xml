@@ -7,7 +7,10 @@
 
     <display-name>Library</display-name>
 
-    <!-- Фильтры выполняются в порядке объявления: кодировка -> журналирование -> безопасность. -->
+    <!--
+        Цепочка фильтров. Фильтры выполняются в порядке объявления <filter-mapping>:
+        CharacterEncodingFilter -> LoggingFilter -> AuthenticationFilter -> AuthorizationFilter -> FrontController
+    -->
     <filter>
         <filter-name>CharacterEncodingFilter</filter-name>
         <filter-class>com.example.lab5_web.web.filter.CharacterEncodingFilter</filter-class>
@@ -16,28 +19,41 @@
             <param-value>UTF-8</param-value>
         </init-param>
     </filter>
+    <filter>
+        <filter-name>LoggingFilter</filter-name>
+        <filter-class>com.example.lab5_web.web.filter.LoggingFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>AuthenticationFilter</filter-name>
+        <filter-class>com.example.lab5_web.web.filter.AuthenticationFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>AuthorizationFilter</filter-name>
+        <filter-class>com.example.lab5_web.web.filter.AuthorizationFilter</filter-class>
+    </filter>
+
+    <!-- 1. кодировка (также для страниц ошибок, которые контейнер отдаёт через ERROR-диспетчеризацию) -->
     <filter-mapping>
         <filter-name>CharacterEncodingFilter</filter-name>
         <url-pattern>/*</url-pattern>
         <dispatcher>REQUEST</dispatcher>
+        <dispatcher>ERROR</dispatcher>
     </filter-mapping>
-
-    <filter>
-        <filter-name>RequestLogFilter</filter-name>
-        <filter-class>com.example.lab5_web.web.filter.RequestLogFilter</filter-class>
-    </filter>
+    <!-- 2. журнал обращений -->
     <filter-mapping>
-        <filter-name>RequestLogFilter</filter-name>
+        <filter-name>LoggingFilter</filter-name>
         <url-pattern>/*</url-pattern>
         <dispatcher>REQUEST</dispatcher>
     </filter-mapping>
-
-    <filter>
-        <filter-name>SecurityFilter</filter-name>
-        <filter-class>com.example.lab5_web.web.filter.SecurityFilter</filter-class>
-    </filter>
+    <!-- 3. аутентификация -->
     <filter-mapping>
-        <filter-name>SecurityFilter</filter-name>
+        <filter-name>AuthenticationFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+        <dispatcher>REQUEST</dispatcher>
+    </filter-mapping>
+    <!-- 4. авторизация -->
+    <filter-mapping>
+        <filter-name>AuthorizationFilter</filter-name>
         <url-pattern>/*</url-pattern>
         <dispatcher>REQUEST</dispatcher>
     </filter-mapping>

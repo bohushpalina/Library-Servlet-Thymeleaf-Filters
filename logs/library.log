@@ -1,35 +1,19 @@
-2026-11-28 14:16:38.625 INFO  [main] AppContextListener - Запуск приложения 'Library' (контекст '/library', контейнер: jetty/11.0.24)
-2026-11-28 14:16:38.642 INFO  [main] JpaUtil - Создание EntityManagerFactory (persistence unit 'library_unit')
-2026-11-28 14:16:39.306 INFO  [main] /file:/home/polinwq_534/Загрузки/Study/WEB/Java_labs/Lab6_1_WEB/target/classes/_library_unit - EclipseLink, version: Eclipse Persistence Services - 5.0.2.v202609232232-1676bd166f61db85350f8124c9661db6e75f5e1e
-2026-11-28 14:16:40.020 INFO  [main] AppContextListener - Подключение к базе данных установлено
-2026-11-28 14:16:40.092 INFO  [main] FrontController - Диспетчер инициализирован, зарегистрировано маршрутов: 15
-2026-11-28 14:16:47.179 INFO  [qtp696881323-60] LoggingFilter - Запрос: время=2026-11-28 14:16:47, метод=GET, URI=/library/issue, IP=[0:0:0:0:0:0:0:1], пользователь=-
-2026-11-28 14:16:47.180 WARN  [qtp696881323-60] AuthenticationFilter - Доступ запрещён: неавторизованный запрос GET /issue от [0:0:0:0:0:0:0:1] перенаправлен на /login
-2026-11-28 14:16:47.194 INFO  [qtp696881323-61] LoggingFilter - Запрос: время=2026-11-28 14:16:47, метод=GET, URI=/library/login, IP=[0:0:0:0:0:0:0:1], пользователь=-
-2026-11-28 14:16:47.213 INFO  [qtp696881323-61] FrontController - Запрос: GET /login от [0:0:0:0:0:0:0:1]
-2026-11-28 14:16:56.259 INFO  [qtp696881323-46] LoggingFilter - Запрос: время=2026-11-28 14:16:56, метод=POST, URI=/library/login, IP=[0:0:0:0:0:0:0:1], пользователь=-
-2026-11-28 14:16:56.259 INFO  [qtp696881323-46] FrontController - Запрос: POST /login от [0:0:0:0:0:0:0:1]
-2026-11-28 14:16:56.466 DEBUG [qtp696881323-46] sql - SELECT ID, password_hash, registered_at, role, username FROM app_user WHERE (LOWER(username) = ?)
+2026-12-02 13:32:22.971 INFO  [main] AppContextListener - Запуск приложения 'Library' (контекст '/library', контейнер: jetty/11.0.24)
+2026-12-02 13:32:23.003 INFO  [main] JpaUtil - Создание EntityManagerFactory (persistence unit 'library_unit')
+2026-12-02 13:32:24.568 INFO  [main] /file:/home/polinwq_534/Загрузки/Study/WEB/Java_labs/Lab6_WEB/target/classes/_library_unit - EclipseLink, version: Eclipse Persistence Services - 5.0.2.v202609232232-1676bd166f61db85350f8124c9661db6e75f5e1e
+2026-12-02 13:32:26.306 INFO  [main] AppContextListener - Подключение к базе данных установлено
+2026-12-02 13:32:26.432 INFO  [main] FrontController - Диспетчер инициализирован, зарегистрировано маршрутов: 15
+2026-12-02 13:32:45.395 INFO  [qtp928639565-56] LoggingFilter - Запрос: время=2026-12-02 13:32:45, метод=GET, URI=/library/, IP=[0:0:0:0:0:0:0:1], пользователь=-
+2026-12-02 13:32:45.407 INFO  [qtp928639565-56] FrontController - Запрос: GET / от [0:0:0:0:0:0:0:1]
+2026-12-02 13:32:46.028 INFO  [qtp928639565-46] LoggingFilter - Запрос: время=2026-12-02 13:32:46, метод=GET, URI=/library/static/css/style.css, IP=[0:0:0:0:0:0:0:1], пользователь=-
+2026-12-02 13:32:46.049 INFO  [qtp928639565-56] LoggingFilter - Запрос: время=2026-12-02 13:32:46, метод=GET, URI=/library/static/library.jpg, IP=[0:0:0:0:0:0:0:1], пользователь=-
+2026-12-02 13:32:54.349 INFO  [qtp928639565-56] LoggingFilter - Запрос: время=2026-12-02 13:32:54, метод=GET, URI=/library/login, IP=[0:0:0:0:0:0:0:1], пользователь=-
+2026-12-02 13:32:54.350 INFO  [qtp928639565-56] FrontController - Запрос: GET /login от [0:0:0:0:0:0:0:1]
+2026-12-02 13:33:18.560 INFO  [qtp928639565-56] LoggingFilter - Запрос: время=2026-12-02 13:33:18, метод=POST, URI=/library/login, IP=[0:0:0:0:0:0:0:1], пользователь=-
+2026-12-02 13:33:18.560 INFO  [qtp928639565-56] FrontController - Запрос: POST /login от [0:0:0:0:0:0:0:1]
+2026-12-02 13:33:18.766 DEBUG [qtp928639565-56] sql - SELECT ID, password_hash, registered_at, role, username FROM app_user WHERE (LOWER(username) = ?)
 	bind => [bohush]
-2026-11-28 14:16:56.842 INFO  [qtp696881323-46] LoginCommand - Успешная аутентификация: пользователь 'bohush', роль USER, IP [0:0:0:0:0:0:0:1]
-2026-11-28 14:16:56.843 DEBUG [qtp696881323-46] FrontController - Перенаправление на /
-2026-11-28 14:16:56.854 INFO  [qtp696881323-47] LoggingFilter - Запрос: время=2026-11-28 14:16:56, метод=GET, URI=/library/, IP=[0:0:0:0:0:0:0:1], пользователь=bohush
-2026-11-28 14:16:56.855 INFO  [qtp696881323-47] FrontController - Запрос: GET / от [0:0:0:0:0:0:0:1]
-2026-11-28 14:17:19.125 INFO  [JettyShutdownThread] FrontController - Диспетчер остановлен
-2026-11-28 14:17:19.126 INFO  [JettyShutdownThread] AppContextListener - Остановка приложения
-2026-11-28 14:17:19.127 INFO  [JettyShutdownThread] JpaUtil - EntityManagerFactory закрыта
-2026-11-28 14:25:20.641 INFO  [main] AppContextListener - Запуск приложения 'Library' (контекст '/library', контейнер: jetty/11.0.24)
-2026-11-28 14:25:20.650 INFO  [main] JpaUtil - Создание EntityManagerFactory (persistence unit 'library_unit')
-2026-11-28 14:25:21.316 INFO  [main] /file:/home/polinwq_534/Загрузки/Study/WEB/Java_labs/Lab6_WEB/target/classes/_library_unit - EclipseLink, version: Eclipse Persistence Services - 5.0.2.v202609232232-1676bd166f61db85350f8124c9661db6e75f5e1e
-2026-11-28 14:25:22.092 INFO  [main] AppContextListener - Подключение к базе данных установлено
-2026-11-28 14:25:22.171 INFO  [main] FrontController - Диспетчер инициализирован, зарегистрировано маршрутов: 15
-2026-11-28 14:25:32.699 INFO  [qtp2079009730-61] LoggingFilter - Запрос: время=2026-11-28 14:25:32, метод=POST, URI=/library/logout, IP=[0:0:0:0:0:0:0:1], пользователь=-
-2026-11-28 14:25:32.710 INFO  [qtp2079009730-61] FrontController - Запрос: POST /logout от [0:0:0:0:0:0:0:1]
-2026-11-28 14:25:32.713 DEBUG [qtp2079009730-61] FrontController - Перенаправление на /login
-2026-11-28 14:25:32.731 INFO  [qtp2079009730-57] LoggingFilter - Запрос: время=2026-11-28 14:25:32, метод=GET, URI=/library/login, IP=[0:0:0:0:0:0:0:1], пользователь=-
-2026-11-28 14:25:32.733 INFO  [qtp2079009730-57] FrontController - Запрос: GET /login от [0:0:0:0:0:0:0:1]
-2026-11-28 14:25:36.479 INFO  [qtp2079009730-62] LoggingFilter - Запрос: время=2026-11-28 14:25:36, метод=GET, URI=/library/register, IP=[0:0:0:0:0:0:0:1], пользователь=-
-2026-11-28 14:25:36.480 INFO  [qtp2079009730-62] FrontController - Запрос: GET /register от [0:0:0:0:0:0:0:1]
-2026-11-28 14:25:47.283 INFO  [JettyShutdownThread] FrontController - Диспетчер остановлен
-2026-11-28 14:25:47.284 INFO  [JettyShutdownThread] AppContextListener - Остановка приложения
-2026-11-28 14:25:47.285 INFO  [JettyShutdownThread] JpaUtil - EntityManagerFactory закрыта
+2026-12-02 13:33:19.147 INFO  [qtp928639565-56] LoginCommand - Успешная аутентификация: пользователь 'bohush', роль USER, IP [0:0:0:0:0:0:0:1]
+2026-12-02 13:33:19.148 DEBUG [qtp928639565-56] FrontController - Перенаправление на /
+2026-12-02 13:33:19.158 INFO  [qtp928639565-46] LoggingFilter - Запрос: время=2026-12-02 13:33:19, метод=GET, URI=/library/, IP=[0:0:0:0:0:0:0:1], пользователь=bohush
+2026-12-02 13:33:19.159 INFO  [qtp928639565-46] FrontController - Запрос: GET / от [0:0:0:0:0:0:0:1]
