@@ -13,7 +13,21 @@
         </span>
     </section>
 
-    <div class="block empty" th:if="${#lists.isEmpty(loans)}">Невозвращённых книг нет.</div>
+    <form class="block filter-form" th:unless="${totalLoans == 0}" th:action="@{/return}" method="get">
+        <div class="field">
+            <label class="label" for="readerId">Читатель</label>
+            <select id="readerId" name="readerId">
+                <option value="" th:selected="${selectedReaderId == null}">Все читатели</option>
+                <option th:each="r : ${loanReaders}" th:value="${r.id}" th:text="${r.fullName}"
+                        th:selected="${selectedReaderId != null and selectedReaderId == r.id}">Читатель</option>
+            </select>
+        </div>
+        <button class="btn" type="submit">Показать</button>
+        <a class="btn btn-ghost" th:if="${selectedReaderId != null}" th:href="@{/return}">Сбросить</a>
+    </form>
+
+    <div class="block empty" th:if="${totalLoans == 0}">Невозвращённых книг нет.</div>
+    <div class="block empty" th:if="${totalLoans != 0 and #lists.isEmpty(loans)}">У выбранного читателя нет книг на руках.</div>
 
     <section class="cards" th:unless="${#lists.isEmpty(loans)}">
         <article class="card" th:each="l : ${loans}">
@@ -25,6 +39,7 @@
             <span class="meta overdue" th:if="${l.issueDate.isBefore(overdueBefore)}">Просрочена</span>
             <form class="spacer" th:action="@{/return}" method="post">
                 <input type="hidden" name="loanId" th:value="${l.id}">
+                <input type="hidden" name="filterReaderId" th:value="${selectedReaderId}">
                 <button class="btn" type="submit">Вернуть</button>
             </form>
         </article>

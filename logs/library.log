@@ -17,3 +17,6 @@
 2026-12-02 13:33:19.148 DEBUG [qtp928639565-56] FrontController - Перенаправление на /
 2026-12-02 13:33:19.158 INFO  [qtp928639565-46] LoggingFilter - Запрос: время=2026-12-02 13:33:19, метод=GET, URI=/library/, IP=[0:0:0:0:0:0:0:1], пользователь=bohush
 2026-12-02 13:33:19.159 INFO  [qtp928639565-46] FrontController - Запрос: GET / от [0:0:0:0:0:0:0:1]
+2026-12-02 15:46:56.177 INFO  [JettyShutdownThread] FrontController - Диспетчер остановлен
+2026-12-02 15:46:56.181 INFO  [JettyShutdownThread] AppContextListener - Остановка приложения
+2026-12-02 15:46:56.186 INFO  [JettyShutdownThread] JpaUtil - EntityManagerFactory закрыта

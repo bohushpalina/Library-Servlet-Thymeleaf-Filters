@@ -14,24 +14,38 @@
 <header class="topbar" th:fragment="nav">
     <div class="topbar-inner">
         <a class="brand" th:href="@{/}">Библиотека</a>
-        <a class="link" th:href="@{/books}">Книги автора</a>
-        <a class="link" th:href="@{/copies}">Свободные экземпляры</a>
-        <a class="link" th:if="${canIssue}" th:href="@{/issue}">Выдать книгу</a>
-        <a class="link" th:if="${canIssue}" th:href="@{/return}">Вернуть книгу</a>
-        <a class="link" th:if="${canIssue}" th:href="@{/debtors}">Должники</a>
-        <a class="link" th:if="${canIssue}" th:href="@{/addreader}"
-           th:text="${isAdmin} ? 'Добавить читателя' : 'Мой читатель'">Читатель</a>
-        <a class="link" th:if="${isAdmin}" th:href="@{/addbook}">Добавить книгу</a>
-        <a class="link" th:if="${isAdmin}" th:href="@{/addcopy}">Добавить экземпляр</a>
-        <a class="link" th:if="${isAdmin}" th:href="@{/writeoff}">Списать</a>
+        <input class="nav-toggle" type="checkbox" id="nav-toggle">
+        <label class="nav-burger" for="nav-toggle" aria-label="Меню"><span></span><span></span><span></span></label>
 
-        <span class="account" th:if="${currentUser != null}"
-              th:text="${currentUser.username + ' · ' + currentUser.role}">Пользователь · USER</span>
-        <a class="link" th:if="${currentUser == null}" th:href="@{/login}">Войти</a>
-        <a class="link" th:if="${currentUser == null}" th:href="@{/register}">Регистрация</a>
-        <form class="logout-form" th:if="${currentUser != null}" th:action="@{/logout}" method="post">
-            <button class="logout-button" type="submit">Выйти</button>
-        </form>
+        <div class="nav-panel">
+            <nav class="nav-links">
+                <a class="link" th:href="@{/books}">Книги автора</a>
+                <a class="link" th:href="@{/copies}">Свободные экземпляры</a>
+                <a class="link" th:if="${canIssue}" th:href="@{/issue}"
+                   th:text="${isAdmin} ? 'Выдать книгу' : 'Взять книгу'">Выдать книгу</a>
+                <a class="link" th:if="${canIssue}" th:href="@{/return}">Вернуть книгу</a>
+                <a class="link" th:if="${canIssue}" th:href="@{/debtors}">Должники</a>
+                <a class="link" th:if="${canIssue}" th:href="@{/addreader}"
+                   th:text="${isAdmin} ? 'Читатели' : 'Мой читатель'">Читатель</a>
+                <div class="nav-group" th:if="${isAdmin}">
+                    <span class="link nav-trigger" tabindex="0">Управление</span>
+                    <div class="nav-sub">
+                        <a class="link" th:href="@{/addbook}">Добавить книгу</a>
+                        <a class="link" th:href="@{/addcopy}">Добавить экземпляр</a>
+                        <a class="link" th:href="@{/writeoff}">Списать</a>
+                    </div>
+                </div>
+                <a class="link" th:if="${currentUser == null}" th:href="@{/login}">Войти</a>
+                <a class="link" th:if="${currentUser == null}" th:href="@{/register}">Регистрация</a>
+            </nav>
+
+            <div class="nav-account" th:if="${currentUser != null}">
+                <span class="account" th:text="${currentUser.username + ' · ' + currentUser.role}">Пользователь · USER</span>
+                <form class="logout-form" th:action="@{/logout}" method="post">
+                    <button class="logout-button" type="submit">Выйти</button>
+                </form>
+            </div>
+        </div>
     </div>
 </header>
 

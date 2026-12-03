@@ -78,8 +78,8 @@ public class FrontController extends HttpServlet {
     commands.put("GET /error", new ErrorCommand());
 
     // --- USER и ADMIN: выдача, возврат, должники, читатель (пакет command.user) ---
-    commands.put("GET /issue", new IssueFormCommand(lookupDao));
-    commands.put("POST /issue", new IssueCommand(loanDao, lookupDao));
+    commands.put("GET /issue", new IssueFormCommand(lookupDao, userDao));
+    commands.put("POST /issue", new IssueCommand(loanDao, lookupDao, userDao));
     commands.put("GET /return", new ReturnFormCommand(lookupDao));
     commands.put("POST /return", new ReturnCommand(loanDao, lookupDao));
     commands.put("GET /debtors", new DebtorsCommand(readerDao));

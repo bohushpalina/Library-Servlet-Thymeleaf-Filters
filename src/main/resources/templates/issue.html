@@ -6,12 +6,17 @@
 <main class="page">
     <div th:replace="~{fragments :: flash}"></div>
 
-    <div class="block empty" th:if="${#lists.isEmpty(copies)}">Свободных экземпляров нет.</div>
+    <div class="block empty" th:if="${selfOnly and ownReader == null}">
+        Книги выдаются только вам, но у вас ещё нет читателя.
+        Сначала <a th:href="@{/addreader}">создайте своего читателя</a>.
+    </div>
+    <div class="block empty" th:if="${not (selfOnly and ownReader == null) and #lists.isEmpty(copies)}">Свободных экземпляров нет.</div>
     <!-- # - встроенная утилита thymeleaf -->
-    <form class="bento" th:unless="${#lists.isEmpty(copies)}" th:action="@{/issue}" method="post">
+    <form class="bento" th:if="${not (selfOnly and ownReader == null) and not #lists.isEmpty(copies)}" th:action="@{/issue}" method="post">
         <section class="block hero b-top">
-            <h1 class="display">Выдача книги</h1>
-            <p>Выберите свободный экземпляр, читателя и библиотекаря, затем подтвердите выдачу.</p>
+            <h1 class="display" th:text="${selfOnly} ? 'Взять книгу' : 'Выдача книги'">Выдача книги</h1>
+            <p th:if="${selfOnly}">Выберите свободный экземпляр и библиотекаря: книга будет оформлена на вас.</p>
+            <p th:unless="${selfOnly}">Выберите свободный экземпляр, читателя и библиотекаря, затем подтвердите выдачу.</p>
         </section>
 
         <section class="block b-left">
@@ -28,7 +33,12 @@
 
         <section class="block b-r1">
             <span class="step">02</span>
-            <div class="field">
+            <div class="field" th:if="${selfOnly}">
+                <span class="label">Читатель</span>
+                <div class="kv"><b th:text="${ownReader.fullName}">ФИО</b></div>
+                <div class="kv"><span class="meta" th:text="${ownReader.phone}">+375...</span></div>
+            </div>
+            <div class="field" th:unless="${selfOnly}">
                 <label class="label" for="readerId">Читатель</label>
                 <select id="readerId" name="readerId" required>
                     <option value="">Выберите читателя</option>
@@ -51,7 +61,7 @@
         </section>
 
         <section class="strip b-send">
-            <button class="btn" type="submit">Выдать книгу</button>
+            <button class="btn" type="submit" th:text="${selfOnly} ? 'Взять книгу' : 'Выдать книгу'">Выдать книгу</button>
         </section>
     </form>
 </main>

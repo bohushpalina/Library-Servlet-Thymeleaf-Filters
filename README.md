@@ -14,7 +14,7 @@ The application allows users to:
 
 - register, sign in and sign out;
 - find books by author and free copies of a book by its title (everyone, including guests; an empty title shows all free copies);
-- issue a book copy to a reader, accept a returned book, list debtors and create a reader profile (USER and ADMIN; a USER can create only one reader, an ADMIN any number);
+- issue a book copy, accept a returned book (optionally filtered by reader), list debtors and create a reader profile (USER and ADMIN). An ADMIN issues books to any reader and creates any number of readers; a USER can take books only for themselves and can create only one reader;
 - add a new book with its authors, add a new copy of an existing book and write off a book copy (ADMIN);
 - see how many times they have visited the site and when the previous visit was.
 
@@ -43,9 +43,9 @@ Every user operation is a separate class implementing the `Command` interface. A
 | `GET /403` | `ForbiddenCommand` | access denied page |
 | `GET /books` | `FindBooksCommand` | books by author |
 | `GET /copies` | `FreeCopiesCommand` | free copies of a book (or of all books) |
-| `GET /issue` | `IssueFormCommand` | issue form |
-| `POST /issue` | `IssueCommand` | issue a copy to a reader |
-| `GET /return` | `ReturnFormCommand` | list of books currently on loan |
+| `GET /issue` | `IssueFormCommand` | issue form (USER: only the own reader) |
+| `POST /issue` | `IssueCommand` | issue a copy (USER: always to the own reader) |
+| `GET /return` | `ReturnFormCommand` | list of books on loan, `?readerId=` filters by reader |
 | `POST /return` | `ReturnCommand` | accept a returned book |
 | `GET /debtors` | `DebtorsCommand` | readers in debt |
 | `GET /addreader` | `AddReaderFormCommand` | reader form (USER: own reader data) |
@@ -87,8 +87,12 @@ Registration is available at `/register`; the form creates an account with the `
 | Role | Permissions |
 |---|---|
 | `GUEST` | Home page and book catalogue: books by author and free copies by title (`/`, `/books`, `/copies`) |
-| `USER` | Guest permissions, issuing books (`/issue`), returning books (`/return`), debtors (`/debtors`) and creating one own reader profile (`/addreader`) |
+| `USER` | Guest permissions, taking books for themselves only (`/issue`), returning books (`/return`), debtors (`/debtors`) and creating one own reader profile (`/addreader`) |
 | `ADMIN` | All operations: USER permissions with any number of readers (`/addreader`), adding books (`/addbook`), adding copies (`/addcopy`) and write-off (`/writeoff`) |
+
+### Navigation
+
+The top bar is a single centered row on wide screens (admin-only actions are grouped in the «Управление» drop-down) and turns into a collapsible burger menu on phones and tablets (below 1240 px). The layout of cards and blocks is compacted on screens narrower than 720 px. This is done with CSS only, without JavaScript.
 
 ### Readers
 
@@ -99,9 +103,13 @@ A reader is a library card holder (`reader` table) and is not the same thing as 
 - `/addbook` creates a book (title, publisher, four-digit publish year) and links it to authors chosen from the list and/or new authors typed separated by `;`. An author with the same name is reused instead of duplicated. A book with the same title, publisher and year is rejected.
 - `/addcopy` creates a physical copy of an existing book with a unique inventory number. A new copy is free right away and appears in free copies, in the issue form and in the write-off form.
 
+### Issuing Books
+
+An `ADMIN` chooses any reader in the issue form. For a `USER` the form shows only their own reader, and the server ignores any reader sent by the client: the reader is always taken from `app_user.reader_id` of the signed-in account. A user without a reader is asked to create one first (`/addreader`).
+
 ### Returning Books
 
-`/return` shows every loan without a return date (book, inventory number, reader, issue date, an overdue mark after one month). The button sets the return date of the loan in a transaction with a pessimistic lock, so the same book cannot be returned twice. After the return the copy is free again.
+`/return` shows every loan without a return date (book, inventory number, reader, issue date, an overdue mark after one month). The reader drop-down above the list filters the loans: all readers, or one reader chosen by name (only readers who currently hold books are listed). The filter is kept after a book is returned. The button sets the return date of the loan in a transaction with a pessimistic lock, so the same book cannot be returned twice. After the return the copy is free again.
 
 A new registration is assigned `USER`/`ADMIN`.
 

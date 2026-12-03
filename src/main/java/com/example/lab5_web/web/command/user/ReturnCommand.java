@@ -21,6 +21,8 @@ public class ReturnCommand implements Command {
 
   @Override
   public ViewResult execute(HttpServletRequest request) throws LibraryException {
+    String filter = Params.text(request, "filterReaderId");
+    String backPath = filter.matches("\\d+") ? "/return?readerId=" + filter : "/return";
     try {
       int loanId = Params.intParam(request, "loanId");
       Loan loan = lookupDao.find(Loan.class, loanId);
@@ -40,6 +42,6 @@ public class ReturnCommand implements Command {
       }
       Flash.error(request.getSession(), e.getUserMessage());
     }
-    return ViewResult.redirect("/return");
+    return ViewResult.redirect(backPath);
   }
 }
